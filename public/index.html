@@ -26,6 +26,11 @@ header.band{position:relative;overflow:hidden;background:linear-gradient(105deg,
 header.band svg.guil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .bar-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;width:clamp(170px,34vw,240px);height:auto}
+.right{display:flex;align-items:center;gap:16px}
+.langs{display:inline-flex;background:rgba(255,255,255,.7);border:1px solid rgba(23,61,48,.18);border-radius:99px;padding:3px;flex:none}
+.langs button{appearance:none;border:0;background:transparent;color:#173d30;font:700 14px Inter,sans-serif;min-width:44px;height:36px;border-radius:99px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#6e3f82;color:#fff}
+.langs button:focus-visible{outline:3px solid rgba(110,63,130,.4)}
 .tag{margin:0;font-size:15px;max-width:22em;text-align:right;color:#2c4a3e}
 h1{font:800 clamp(32px,6.5vw,48px)/1.05 "Josefin Sans",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
 h2{font:800 24px/1.15 "Josefin Sans",system-ui,sans-serif;margin:0}
@@ -127,11 +132,12 @@ footer button.link{background:none;border:0;color:inherit;text-decoration:underl
   <svg class="guil" id="guil" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap bar-top">
     <a href="#" aria-label="Repe home"><svg class="logo" viewBox="0 0 290 100" role="img" aria-label="Repe"><g><g transform="translate(44 54) rotate(-18)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#6e3f82"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g><g transform="translate(48 52) rotate(-5)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#f0a877"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g><g transform="translate(52 50) rotate(9)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#2f7d5b"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g></g><text x="104" y="68" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Poiret One', 'Josefin Sans', system-ui, sans-serif" font-size="62" stroke-width="1.6" stroke-linejoin="round"><tspan fill="#3f2a6b" stroke="#3f2a6b">R</tspan><tspan fill="#b3302b" stroke="#b3302b">EP</tspan><tspan fill="#3f2a6b" stroke="#3f2a6b">E</tspan></text></svg></a>
-    <p class="tag" id="tag">Everyone brings something. Nobody brings the same thing.</p>
+    <div class="right"><p class="tag" id="tag">Everyone brings something. Nobody brings the same thing.</p>
+      <div class="langs" role="group" aria-label="Language / Língua"><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div></div>
   </div>
 </header>
 
-<main class="wrap" id="view"><p class="msg">Loading…</p></main>
+<main class="wrap" id="view"></main>
 
 <div class="basket" id="basket" hidden>
   <div class="wrap">
@@ -152,6 +158,149 @@ const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+
+/* ---------- language ---------- */
+const STR = {
+  en: {
+    tag: "Everyone brings something. Nobody brings the same thing.",
+    loading: "Loading…",
+    homeTitle: "What's coming up",
+    empty: "No gatherings planned yet. When one is set, it shows up here.",
+    earlier: (n) => `Earlier gatherings (${n})`,
+    inCount: (n) => `${n} in`,
+    loadErrHome: "Can't load the gatherings right now. Refresh to try again.",
+    back: "← All gatherings",
+    over: "This gathering is over.",
+    rule: (n) => `Everyone picks <b>at least ${n} different things</b> to bring. Tap "Add" on your items, then confirm with your name at the bottom.`,
+    progress: (g, t, n) => `${g} of ${t} covered · ${n} ${n === 1 ? "person" : "people"} in`,
+    youBring: (name) => `${name}, you're bringing`,
+    change: "Change my picks",
+    cantCome: "I can't come",
+    tapConfirm: "Tap again to confirm",
+    stillOpen: (n) => `${n} still open`,
+    allCovered: "All covered",
+    add: "+ Add",
+    covered: "Covered, thank you!",
+    ofLeft: (n) => `of ${n} still needed`,
+    oneLess: "One less", oneMore: "One more",
+    removeName: (n) => `Remove ${n}`,
+    bNone: (n) => `Pick at least ${n} items`,
+    bNeed: (k, need) => `${k} picked · pick ${need} more`,
+    bDone: (k) => `${k} items picked`,
+    bHint: `Tap "Add" on the things you'll bring.`,
+    yourName: "Your name",
+    confirm: "Confirm", saving: "Saving…",
+    needName: "Add your name so people know who's bringing what.",
+    refreshErr: "Can't reach the list right now. Trying again…",
+    host: "Host", hostOut: "Host: sign out", pinPh: "Host PIN", signIn: "Sign in", pinBad: "That PIN didn't work.",
+    addGathering: "Add a gathering",
+    fName: "Name", fDate: "Date", fTime: "Time", fPlace: "Place", fNoteOpt: "Note for guests (optional)", fNote: "Note for guests",
+    phTitle: "Sunday grill at my place", phNote: "Bring your speakers!",
+    defaultsTitle: "Default list for new gatherings",
+    defaultsHelp: "New gatherings start with this list. You can still change each gathering's list on its own page.",
+    minA: "Each guest must pick at least", minB: "items",
+    cCat: "Category", cItem: "Item", cUnit: "Unit", phUnit: "Unit, e.g. crate of 24", cQty: "How many",
+    removeItem: "Remove item", addItem: "+ Add item", saveList: "Save list", tapSave: "Tap again to save", saved: "Saved",
+    hostTools: "Host tools",
+    hostHelp: "Tap × next to a guest's name above to remove their picks. To invite people, share this page's link.",
+    details: "Details", saveDetails: "Save details", itemsFor: "Items for this gathering",
+    removeH: "Remove", removeEv: "Remove this gathering", tapRemove: "Tap again to remove for good",
+    lost: (names, n) => `${names} already ${n === 1 ? "has" : "have"} picks. Saving removes ${n === 1 ? "it" : "them"} from those guests' lists.`,
+    atLeastOne: "Add at least one item.",
+    generic: "Something went wrong. Try again.",
+    e_host_only: "Only the host can do this.",
+    e_need_title_date: "Add a name and a date.",
+    e_name_empty: "The name can't be empty.",
+    e_pick_date: "Pick a date.",
+    e_no_items: "Add at least one item.",
+    e_event_gone: "This gathering doesn't exist anymore.",
+    e_need_name: "Add your name first.",
+    e_min_picks: (p) => `Pick at least ${p.n} different items.`,
+    e_only_left: (p) => `Only ${p.n} left of ${p.item}.`,
+    e_none_left: (p) => `Someone just took the last ${p.item}.`,
+    e_not_yours: "Only the person who signed up, or the host, can remove this.",
+    e_wrong_pin: "That PIN didn't work.",
+    months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+  },
+  pt: {
+    tag: "Cada um traz alguma coisa. Ninguém traz a mesma coisa.",
+    loading: "A carregar…",
+    homeTitle: "Próximos encontros",
+    empty: "Ainda não há encontros marcados. Quando houver, aparecem aqui.",
+    earlier: (n) => `Encontros anteriores (${n})`,
+    inCount: (n) => `${n} ${n === 1 ? "confirmado" : "confirmados"}`,
+    loadErrHome: "Não foi possível carregar os encontros. Atualiza a página para tentar de novo.",
+    back: "← Todos os encontros",
+    over: "Este encontro já passou.",
+    rule: (n) => `Cada pessoa escolhe <b>pelo menos ${n} coisas diferentes</b> para trazer. Toca em "Adicionar" nos teus itens e confirma com o teu nome em baixo.`,
+    progress: (g, t, n) => `${g} de ${t} garantidos · ${n} ${n === 1 ? "pessoa confirmada" : "pessoas confirmadas"}`,
+    youBring: (name) => `${name}, vais trazer`,
+    change: "Mudar as minhas escolhas",
+    cantCome: "Não posso ir",
+    tapConfirm: "Toca de novo para confirmar",
+    stillOpen: (n) => `${n} por escolher`,
+    allCovered: "Tudo garantido",
+    add: "+ Adicionar",
+    covered: "Garantido, obrigado!",
+    ofLeft: (n) => `de ${n} que faltam`,
+    oneLess: "Menos um", oneMore: "Mais um",
+    removeName: (n) => `Apagar ${n}`,
+    bNone: (n) => `Escolhe pelo menos ${n} itens`,
+    bNeed: (k, need) => `${k} ${k === 1 ? "escolhido" : "escolhidos"} · escolhe mais ${need}`,
+    bDone: (k) => `${k} itens escolhidos`,
+    bHint: `Toca em "Adicionar" no que vais trazer.`,
+    yourName: "O teu nome",
+    confirm: "Confirmar", saving: "A guardar…",
+    needName: "Escreve o teu nome para todos saberem quem traz o quê.",
+    refreshErr: "Sem ligação à lista neste momento. A tentar de novo…",
+    host: "Anfitrião", hostOut: "Anfitrião: sair", pinPh: "PIN do anfitrião", signIn: "Entrar", pinBad: "Esse PIN não funcionou.",
+    addGathering: "Adicionar encontro",
+    fName: "Nome", fDate: "Data", fTime: "Hora", fPlace: "Local", fNoteOpt: "Nota para os convidados (opcional)", fNote: "Nota para os convidados",
+    phTitle: "Grelhado de domingo lá em casa", phNote: "Tragam as colunas!",
+    defaultsTitle: "Lista padrão para novos encontros",
+    defaultsHelp: "Os novos encontros começam com esta lista. Podes mudar a lista de cada encontro na página dele.",
+    minA: "Cada convidado tem de escolher pelo menos", minB: "itens",
+    cCat: "Categoria", cItem: "Item", cUnit: "Unidade", phUnit: "Unidade, ex. grade de 24", cQty: "Quantos",
+    removeItem: "Apagar item", addItem: "+ Adicionar item", saveList: "Guardar lista", tapSave: "Toca de novo para guardar", saved: "Guardado",
+    hostTools: "Ferramentas do anfitrião",
+    hostHelp: "Toca no × ao lado do nome de um convidado para apagar as escolhas dele. Para convidar pessoas, partilha o link desta página.",
+    details: "Detalhes", saveDetails: "Guardar detalhes", itemsFor: "Itens deste encontro",
+    removeH: "Apagar", removeEv: "Apagar este encontro", tapRemove: "Toca de novo para apagar de vez",
+    lost: (names, n) => `${names} já ${n === 1 ? "tem" : "têm"} escolhas. Ao guardar, ${n === 1 ? "sai" : "saem"} da lista desses convidados.`,
+    atLeastOne: "Adiciona pelo menos um item.",
+    generic: "Algo correu mal. Tenta de novo.",
+    e_host_only: "Só o anfitrião pode fazer isto.",
+    e_need_title_date: "Adiciona um nome e uma data.",
+    e_name_empty: "O nome não pode ficar vazio.",
+    e_pick_date: "Escolhe uma data.",
+    e_no_items: "Adiciona pelo menos um item.",
+    e_event_gone: "Este encontro já não existe.",
+    e_need_name: "Escreve o teu nome primeiro.",
+    e_min_picks: (p) => `Escolhe pelo menos ${p.n} itens diferentes.`,
+    e_only_left: (p) => `Só faltam ${p.n} de ${p.item}.`,
+    e_none_left: (p) => `Alguém acabou de levar o último: ${p.item}.`,
+    e_not_yours: "Só quem se inscreveu, ou o anfitrião, pode apagar isto.",
+    e_wrong_pin: "Esse PIN não funcionou.",
+    months: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+    days: ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"]
+  }
+};
+// the starter items and categories, shown in Portuguese when the words match
+const PT_WORDS = {
+  "Drinks": "Bebidas", "Food": "Comida", "Supplies": "Material", "Other": "Outros",
+  "Beer": "Cerveja", "Soft drinks": "Refrigerantes", "Water": "Água", "Juice": "Sumo", "Wine": "Vinho", "Grogue": "Grogue", "Ice": "Gelo",
+  "Chicken for the grill": "Frango para grelhar", "Linguiça / sausages": "Linguiça / salsichas", "Pastéis": "Pastéis", "Bread": "Pão",
+  "Salad": "Salada", "Chips and snacks": "Batatas fritas e snacks", "Fruit platter": "Travessa de fruta", "Dessert or pudim": "Sobremesa ou pudim",
+  "Cups": "Copos", "Plates and napkins": "Pratos e guardanapos", "Charcoal": "Carvão", "Trash bags": "Sacos do lixo",
+  "crate of 24": "grade de 24", "2 L bottle": "garrafa de 2 L", "6-pack of 1.5 L": "pack de 6 de 1,5 L", "1 L carton": "pacote de 1 L",
+  "bottle": "garrafa", "bag": "saco", "kg": "kg", "tray": "tabuleiro", "big bowl": "taça grande", "big bag": "saco grande",
+  "platter": "travessa", "pack of 50": "pack de 50", "set": "conjunto", "roll": "rolo"
+};
+let lang = ls.get("repe.lang", null) || ((navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en");
+const t = (k, ...a) => { const v = STR[lang][k] ?? STR.en[k]; return typeof v === "function" ? v(...a) : v; };
+const w = (s) => (lang === "pt" && PT_WORDS[s]) || s; // translate a starter word, leave anything else as typed
+
 let cfg = null, pin = ls.get("repe.pin", ""), isHost = false;
 let tokens = ls.get("repe.tokens", {});
 let myName = ls.get("repe.name", "");
@@ -164,15 +313,21 @@ const api = async (path, opts = {}) => {
   if (opts.pin && pin) headers["x-pin"] = pin;
   const r = await fetch("/api/" + path, { method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: "no-store" });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+  if (!r.ok) {
+    let msg = d.error || t("generic");
+    if (d.code && STR.en["e_" + d.code]) {
+      const p = { ...d };
+      if (p.itemId && ev) { const it = ev.items.find((i) => i.id === p.itemId); if (it) p.item = w(it.name); }
+      msg = t("e_" + d.code, p);
+    }
+    throw new Error(msg);
+  }
   return d;
 };
 const COLORS = ["var(--plum)", "var(--green)", "#c46a3c", "#3d7fa3"];
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const parseDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
-const dateBlock = (s) => { const d = parseDate(s); return `<div class="date">${d.getDate()}<small>${DAYS[d.getDay()]} ${MONTHS[d.getMonth()]}</small></div>`; };
+const todayStr = () => { const x = new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+const dateBlock = (s) => { const d = parseDate(s); return `<div class="date">${d.getDate()}<small>${t("days")[d.getDay()]} ${t("months")[d.getMonth()]}</small></div>`; };
 
 // guilloche lines in the header, like the fine print on a banknote
 function guil() {
@@ -191,6 +346,17 @@ function guil() {
 }
 const guilRO = new ResizeObserver(guil); guilRO.observe($("#guil"));
 
+// text that lives in the page itself
+function staticText() {
+  document.documentElement.lang = lang === "pt" ? "pt" : "en";
+  $("#tag").textContent = t("tag");
+  $("#bName").placeholder = t("yourName"); $("#bName").setAttribute("aria-label", t("yourName"));
+  $("#hostBtn").textContent = isHost ? t("hostOut") : t("host");
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const pr = $("#pinRow");
+  if (pr) { $("#pinIn").placeholder = t("pinPh"); $("#pinOk").textContent = t("signIn"); }
+}
+
 function route() {
   clearInterval(timer); armed = null;
   const m = location.hash.match(/^#e-([\w-]+)$/);
@@ -203,56 +369,56 @@ async function openHome() {
   ev = null; $("#basket").hidden = true; document.title = "Repe";
   const v = $("#view");
   let list;
-  try { list = await api("events"); } catch (e) { v.innerHTML = `<p class="msg">Can't load the gatherings right now. Refresh to try again.</p>`; return; }
+  try { list = await api("events"); } catch (e) { v.innerHTML = `<p class="msg">${t("loadErrHome")}</p>`; return; }
   if (location.hash.startsWith("#e-")) return;
   const today = todayStr();
   const up = list.filter((e) => e.date >= today), past = list.filter((e) => e.date < today).reverse();
-  const card = (e, i, cls = "") => `<a class="ev ${cls}" href="#e-${esc(e.id)}" style="--c:${COLORS[i % COLORS.length]}">${dateBlock(e.date)}<div><h3>${esc(e.title)}</h3><p>${esc([e.time, e.place].filter(Boolean).join(" · "))}</p></div><span class="n">${Number(e.people) || 0} in</span></a>`;
-  v.innerHTML = `<h1>What's coming up</h1>
-    ${up.length ? `<div class="list">${up.map((e, i) => card(e, i)).join("")}</div>` : `<div class="empty">No gatherings planned yet. When one is set, it shows up here.</div>`}
-    ${past.length ? `<details><summary>Earlier gatherings (${past.length})</summary><div class="list">${past.map((e, i) => card(e, i, "past")).join("")}</div></details>` : ""}
+  const card = (e, i, cls = "") => `<a class="ev ${cls}" href="#e-${esc(e.id)}" style="--c:${COLORS[i % COLORS.length]}">${dateBlock(e.date)}<div><h3>${esc(e.title)}</h3><p>${esc([e.time, e.place].filter(Boolean).join(" · "))}</p></div><span class="n">${t("inCount", Number(e.people) || 0)}</span></a>`;
+  v.innerHTML = `<h1>${t("homeTitle")}</h1>
+    ${up.length ? `<div class="list">${up.map((e, i) => card(e, i)).join("")}</div>` : `<div class="empty">${t("empty")}</div>`}
+    ${past.length ? `<details><summary>${t("earlier", past.length)}</summary><div class="list">${past.map((e, i) => card(e, i, "past")).join("")}</div></details>` : ""}
     ${isHost ? hostForm() + defaultsPanel() : ""}`;
 }
 function defaultsPanel() {
-  return `<section class="hostbox"><h2>Default list for new gatherings</h2>
-    <p class="muted" style="margin:0 0 10px;font-size:15px">New gatherings start with this list. You can still change each gathering's list on its own page.</p>
-    <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:12px">Each guest must pick at least <input id="minPicks" class="smallnum" type="number" min="1" max="10" value="${MIN()}"> items</label>
+  return `<section class="hostbox"><h2>${t("defaultsTitle")}</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:15px">${t("defaultsHelp")}</p>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:12px;flex-wrap:wrap">${t("minA")} <input id="minPicks" class="smallnum" type="number" min="1" max="10" value="${MIN()}"> ${t("minB")}</label>
     ${itemEditor(cfg.items || [], "defaults")}
   </section>`;
 }
 function itemEditor(items, key) {
-  const row = (i) => `<div class="irow" data-id="${esc(i.id || "")}"><input class="c" placeholder="Category" value="${esc(i.category || "")}" aria-label="Category" list="cats"><input class="n" placeholder="Item" value="${esc(i.name || "")}" aria-label="Item"><input class="u" placeholder="Unit, e.g. crate of 24" value="${esc(i.unit || "")}" aria-label="Unit"><span class="ql">How many</span><input class="q" type="number" min="1" max="999" value="${Number(i.qty) || 1}" aria-label="How many needed"><button type="button" class="x" data-delrow="1" aria-label="Remove item">×</button></div>`;
+  const row = (i) => `<div class="irow" data-id="${esc(i.id || "")}"><input class="c" placeholder="${t("cCat")}" value="${esc(i.category || "")}" aria-label="${t("cCat")}" list="cats"><input class="n" placeholder="${t("cItem")}" value="${esc(i.name || "")}" aria-label="${t("cItem")}"><input class="u" placeholder="${t("phUnit")}" value="${esc(i.unit || "")}" aria-label="${t("cUnit")}"><span class="ql">${t("cQty")}</span><input class="q" type="number" min="1" max="999" value="${Number(i.qty) || 1}" aria-label="${t("cQty")}"><button type="button" class="x" data-delrow="1" aria-label="${t("removeItem")}">×</button></div>`;
   const cats = [...new Set(items.map((i) => i.category).filter(Boolean))];
   return `<datalist id="cats">${cats.map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
-    <div class="ihead"><span>Category</span><span>Item</span><span>Unit</span><span>How many</span><span></span></div>
+    <div class="ihead"><span>${t("cCat")}</span><span>${t("cItem")}</span><span>${t("cUnit")}</span><span>${t("cQty")}</span><span></span></div>
     <div class="ied" data-ed="${key}">${items.map(row).join("")}</div>
-    <div class="act" style="margin-top:10px"><button class="btn ghost" type="button" data-addrow="${key}">+ Add item</button><button class="btn go" type="button" data-saveitems="${key}">${armed === "items-" + key ? "Tap again to save" : "Save list"}</button><span class="ok" data-msg="${key}"></span></div>
+    <div class="act" style="margin-top:10px"><button class="btn ghost" type="button" data-addrow="${key}">${t("addItem")}</button><button class="btn go" type="button" data-saveitems="${key}">${armed === "items-" + key ? t("tapSave") : t("saveList")}</button><span class="ok" data-msg="${key}"></span></div>
     <template data-rowtpl="${key}">${row({ category: cats[cats.length - 1] || "", qty: 1 })}</template>`;
 }
 function readEditor(key) {
   return [...document.querySelectorAll(`[data-ed="${key}"] .irow`)].map((r) => ({ id: r.dataset.id, category: $(".c", r).value, name: $(".n", r).value, unit: $(".u", r).value, qty: +$(".q", r).value }));
 }
 function hostForm() {
-  return `<section class="hostbox"><h2>Add a gathering</h2>
+  return `<section class="hostbox"><h2>${t("addGathering")}</h2>
     <form class="form" id="newEv">
-      <label class="wide">Name<input name="title" maxlength="60" placeholder="Sunday grill at my place" required></label>
-      <label>Date<input name="date" type="date" required value="${todayStr()}"></label>
-      <label>Time<input name="time" type="time" value="19:00"></label>
-      <label class="wide">Place<input name="place" maxlength="80" placeholder="Mindelo, Laginha"></label>
-      <label class="wide">Note for guests (optional)<textarea name="note" maxlength="240" placeholder="Bring your speakers!"></textarea></label>
-      <div class="wide act"><button class="btn go" type="submit">Add gathering</button><span class="err" id="newErr" hidden></span></div>
+      <label class="wide">${t("fName")}<input name="title" maxlength="60" placeholder="${t("phTitle")}" required></label>
+      <label>${t("fDate")}<input name="date" type="date" required value="${todayStr()}"></label>
+      <label>${t("fTime")}<input name="time" type="time" value="19:00"></label>
+      <label class="wide">${t("fPlace")}<input name="place" maxlength="80" placeholder="Mindelo, Laginha"></label>
+      <label class="wide">${t("fNoteOpt")}<textarea name="note" maxlength="240" placeholder="${t("phNote")}"></textarea></label>
+      <div class="wide act"><button class="btn go" type="submit">${t("addGathering")}</button><span class="err" id="newErr" hidden></span></div>
     </form></section>`;
 }
 
 /* ---------- one gathering ---------- */
 async function openEvent(id) {
   const v = $("#view");
-  if (!ev || ev.id !== id) { ev = null; basket = {}; v.innerHTML = `<p class="msg">Loading…</p>`; }
+  if (!ev || ev.id !== id) { ev = null; basket = {}; v.innerHTML = `<p class="msg">${t("loading")}</p>`; }
   try {
     const [e, s] = await Promise.all([api("events/" + id), api(`events/${id}/signups`)]);
     ev = e; signups = s;
   } catch (e) {
-    v.innerHTML = `<a class="back" href="#">← All gatherings</a><p class="msg">${esc(e.message)}</p>`;
+    v.innerHTML = `<a class="back" href="#">${t("back")}</a><p class="msg">${esc(e.message)}</p>`;
     return;
   }
   document.title = ev.title + " · Repe";
@@ -263,7 +429,7 @@ async function openEvent(id) {
 async function refresh() {
   if (!ev || document.hidden || busy) return;
   try { signups = await api(`events/${ev.id}/signups`); $("#footMsg").textContent = ""; renderEvent(); }
-  catch { $("#footMsg").textContent = "Can't reach the list right now. Trying again…"; }
+  catch { $("#footMsg").textContent = t("refreshErr"); }
 }
 const taken = (id) => signups.reduce((s, x) => s + x.items.filter((p) => p.item === id).reduce((a, p) => a + p.qty, 0), 0);
 
@@ -277,16 +443,16 @@ function renderEvent() {
   const mine = signups.filter((s) => tokens[s.id]);
   const cats = [...new Set(ev.items.map((i) => i.category))];
   const y = scrollY;
-  v.innerHTML = `<a class="back" href="#">← All gatherings</a>
-    ${isPast ? `<p class="rule" style="margin:0 0 12px">This gathering is over.</p>` : ""}
+  v.innerHTML = `<a class="back" href="#">${t("back")}</a>
+    ${isPast ? `<p class="rule" style="margin:0 0 12px">${t("over")}</p>` : ""}
     <div class="evhead">${dateBlock(ev.date)}<div><h1>${esc(ev.title)}</h1><p class="meta">${esc([ev.time, ev.place].filter(Boolean).join(" · "))}</p></div></div>
     ${ev.note ? `<p class="note">${esc(ev.note)}</p>` : ""}
-    <p class="rule">Everyone picks <b>at least ${MIN()} different things</b> to bring. Tap "Add" on your items, then confirm with your name at the bottom.</p>
-    <div class="prog"><span class="big">${pct}%</span><div class="meter"><i style="width:${pct}%"></i></div><span class="muted">${got} of ${total} covered · ${signups.length} ${signups.length === 1 ? "person" : "people"} in</span></div>
-    ${signups.length ? `<div class="who">${signups.map((s) => `<span class="chip${tokens[s.id] ? " me" : ""}">${esc(s.name)}${isHost ? `<button type="button" data-rmsign="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">×</button>` : ""}</span>`).join("")}</div>` : ""}
-    ${mine.map((s) => `<div class="mine"><h3>${esc(s.name)}, you're bringing</h3><p>${s.items.map((p) => byId[p.item] ? `${p.qty} × ${esc(byId[p.item].name)} <span class="unit">(${esc(byId[p.item].unit)})</span>` : "").filter(Boolean).join(", ")}</p>${isPast ? "" : `<div class="act"><button class="btn ghost" type="button" data-change="${esc(s.id)}">Change my picks</button><button class="btn warn" type="button" data-rmsign="${esc(s.id)}">${armed === s.id ? "Tap again to confirm" : "I can't come"}</button></div>`}</div>`).join("")}
+    <p class="rule">${t("rule", MIN())}</p>
+    <div class="prog"><span class="big">${pct}%</span><div class="meter"><i style="width:${pct}%"></i></div><span class="muted">${t("progress", got, total, signups.length)}</span></div>
+    ${signups.length ? `<div class="who">${signups.map((s) => `<span class="chip${tokens[s.id] ? " me" : ""}">${esc(s.name)}${isHost ? `<button type="button" data-rmsign="${esc(s.id)}" aria-label="${esc(t("removeName", s.name))}">×</button>` : ""}</span>`).join("")}</div>` : ""}
+    ${mine.map((s) => `<div class="mine"><h3>${esc(t("youBring", s.name))}</h3><p>${s.items.map((p) => byId[p.item] ? `${p.qty} × ${esc(w(byId[p.item].name))} <span class="unit">(${esc(w(byId[p.item].unit))})</span>` : "").filter(Boolean).join(", ")}</p>${isPast ? "" : `<div class="act"><button class="btn ghost" type="button" data-change="${esc(s.id)}">${t("change")}</button><button class="btn warn" type="button" data-rmsign="${esc(s.id)}">${armed === s.id ? t("tapConfirm") : t("cantCome")}</button></div>`}</div>`).join("")}
     ${cats.map((cat) => { const items = ev.items.filter((i) => i.category === cat); const open = items.filter((i) => taken(i.id) < i.qty).length;
-      return `<section class="cat"><h2>${esc(cat)} <small>${open ? open + " still open" : "All covered"}</small></h2><div class="grid">${items.map((i) => itemCard(i, isPast)).join("")}</div></section>`; }).join("")}
+      return `<section class="cat"><h2>${esc(w(cat))} <small>${open ? t("stillOpen", open) : t("allCovered")}</small></h2><div class="grid">${items.map((i) => itemCard(i, isPast)).join("")}</div></section>`; }).join("")}
 `;
   scrollTo(0, y);
   $("#basket").hidden = isPast;
@@ -296,35 +462,35 @@ function renderEvent() {
 function renderHost() {
   const h = $("#evHost"); if (!h) return;
   if (!isHost) { h.innerHTML = ""; return; }
-  h.innerHTML = `<section class="hostbox"><h2>Host tools</h2>
-    <p class="muted" style="margin:0 0 6px;font-size:15px">Tap × next to a guest's name above to remove their picks. To invite people, share this page's link.</p>
-    <h3>Details</h3>
+  h.innerHTML = `<section class="hostbox"><h2>${t("hostTools")}</h2>
+    <p class="muted" style="margin:0 0 6px;font-size:15px">${t("hostHelp")}</p>
+    <h3>${t("details")}</h3>
     <form class="form" id="editEv">
-      <label class="wide">Name<input name="title" maxlength="60" required value="${esc(ev.title)}"></label>
-      <label>Date<input name="date" type="date" required value="${esc(ev.date)}"></label>
-      <label>Time<input name="time" type="time" value="${esc(ev.time)}"></label>
-      <label class="wide">Place<input name="place" maxlength="80" value="${esc(ev.place)}"></label>
-      <label class="wide">Note for guests<textarea name="note" maxlength="240">${esc(ev.note)}</textarea></label>
-      <div class="wide act"><button class="btn go" type="submit">Save details</button><span class="ok" data-msg="details"></span></div>
+      <label class="wide">${t("fName")}<input name="title" maxlength="60" required value="${esc(ev.title)}"></label>
+      <label>${t("fDate")}<input name="date" type="date" required value="${esc(ev.date)}"></label>
+      <label>${t("fTime")}<input name="time" type="time" value="${esc(ev.time)}"></label>
+      <label class="wide">${t("fPlace")}<input name="place" maxlength="80" value="${esc(ev.place)}"></label>
+      <label class="wide">${t("fNote")}<textarea name="note" maxlength="240">${esc(ev.note)}</textarea></label>
+      <div class="wide act"><button class="btn go" type="submit">${t("saveDetails")}</button><span class="ok" data-msg="details"></span></div>
     </form>
-    <h3>Items for this gathering</h3>
+    <h3>${t("itemsFor")}</h3>
     ${itemEditor(ev.items, "event")}
-    <h3>Remove</h3>
-    <button class="btn warn" type="button" data-rmevent="1">${armed === "event" ? "Tap again to remove for good" : "Remove this gathering"}</button>
+    <h3>${t("removeH")}</h3>
+    <button class="btn warn" type="button" data-rmevent="1">${armed === "event" ? t("tapRemove") : t("removeEv")}</button>
   </section>`;
 }
 
 function itemCard(i, isPast) {
-  const t = taken(i.id), left = Math.max(0, i.qty - t), mineQ = basket[i.id] || 0, full = left === 0;
+  const tk = taken(i.id), left = Math.max(0, i.qty - tk), mineQ = basket[i.id] || 0, full = left === 0;
   const chips = signups.flatMap((s) => s.items.filter((p) => p.item === i.id).map((p) => `<span class="chip${tokens[s.id] ? " me" : ""}">${esc(s.name)}${p.qty > 1 ? ` <span class="q">×${p.qty}</span>` : ""}</span>`)).join("");
   let act = "";
   if (isPast) act = "";
-  else if (mineQ) act = `<div class="act"><div class="step"><button type="button" data-dec="${esc(i.id)}" aria-label="One less">−</button><span>${mineQ}</span><button type="button" data-inc="${esc(i.id)}" aria-label="One more" ${mineQ >= left ? "disabled" : ""}>+</button></div><span class="unit">of ${left} still needed</span></div>`;
-  else if (full) act = `<span class="donetxt">Covered, thank you!</span>`;
-  else act = `<button class="btn add" type="button" data-add="${esc(i.id)}">+ Add</button>`;
+  else if (mineQ) act = `<div class="act"><div class="step"><button type="button" data-dec="${esc(i.id)}" aria-label="${t("oneLess")}">−</button><span>${mineQ}</span><button type="button" data-inc="${esc(i.id)}" aria-label="${t("oneMore")}" ${mineQ >= left ? "disabled" : ""}>+</button></div><span class="unit">${t("ofLeft", left)}</span></div>`;
+  else if (full) act = `<span class="donetxt">${t("covered")}</span>`;
+  else act = `<button class="btn add" type="button" data-add="${esc(i.id)}">${t("add")}</button>`;
   return `<article class="item${full && !mineQ ? " full" : ""}${mineQ ? " picked" : ""}">
-    <div class="top"><div><h3>${esc(i.name)}</h3><span class="unit">${esc(i.unit)}</span></div><div class="count">${Math.min(t, i.qty)}<small> / ${i.qty}</small></div></div>
-    <div class="ibar"><i style="width:${Math.min(100, (t / i.qty) * 100)}%"></i></div>
+    <div class="top"><div><h3>${esc(w(i.name))}</h3><span class="unit">${esc(w(i.unit))}</span></div><div class="count">${Math.min(tk, i.qty)}<small> / ${i.qty}</small></div></div>
+    <div class="ibar"><i style="width:${Math.min(100, (tk / i.qty) * 100)}%"></i></div>
     ${chips ? `<div class="chips">${chips}</div>` : ""}
     ${act}
   </article>`;
@@ -335,11 +501,11 @@ function renderBasket() {
   const byId = Object.fromEntries(ev.items.map((i) => [i.id, i]));
   const keys = Object.keys(basket).filter((k) => basket[k] > 0 && byId[k]);
   const n = keys.length, need = Math.max(0, MIN() - n);
-  $("#bTitle").textContent = n === 0 ? `Pick at least ${MIN()} items` : need ? `${n} picked · pick ${need} more` : `${n} items picked`;
-  $("#bList").textContent = n ? keys.map((k) => `${basket[k]} × ${byId[k].name}`).join(", ") : `Tap "Add" on the things you'll bring.`;
+  $("#bTitle").textContent = n === 0 ? t("bNone", MIN()) : need ? t("bNeed", n, need) : t("bDone", n);
+  $("#bList").textContent = n ? keys.map((k) => `${basket[k]} × ${w(byId[k].name)}`).join(", ") : t("bHint");
   if (!$("#bName").value && myName) $("#bName").value = myName;
   $("#bGo").disabled = need > 0 || busy;
-  $("#bGo").textContent = busy ? "Saving…" : "Confirm";
+  $("#bGo").textContent = busy ? t("saving") : t("confirm");
 }
 
 async function confirmPicks() {
@@ -347,7 +513,7 @@ async function confirmPicks() {
   err.hidden = true;
   const picks = Object.entries(basket).filter(([, q]) => q > 0).map(([item, qty]) => ({ item, qty }));
   if (picks.length < MIN() || busy) return;
-  if (!name) { err.textContent = "Add your name so people know who's bringing what."; err.hidden = false; $("#bName").focus(); return; }
+  if (!name) { err.textContent = t("needName"); err.hidden = false; $("#bName").focus(); return; }
   myName = name; ls.set("repe.name", name);
   busy = true; renderBasket();
   try {
@@ -375,15 +541,16 @@ async function removeSignup(id) {
 }
 
 document.addEventListener("click", async (e) => {
-  const t = e.target.closest("button");
-  if (!t) return;
-  const d = t.dataset;
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { setLang(d.lang); return; }
   if (d.addrow) {
     const tpl = document.querySelector(`[data-rowtpl="${d.addrow}"]`), box = document.querySelector(`[data-ed="${d.addrow}"]`);
     box.insertAdjacentHTML("beforeend", tpl.innerHTML); $(".n", box.lastElementChild).focus(); return;
   }
-  if (d.delrow) { t.closest(".irow").remove(); return; }
-  if (d.saveitems) { saveItems(d.saveitems, t); return; }
+  if (d.delrow) { b.closest(".irow").remove(); return; }
+  if (d.saveitems) { saveItems(d.saveitems, b); return; }
   if (!ev) return;
   if (d.add) { basket[d.add] = 1; $("#bErr").hidden = true; renderEvent(); }
   else if (d.inc) { basket[d.inc]++; renderEvent(); }
@@ -408,6 +575,13 @@ document.addEventListener("click", async (e) => {
   }
 });
 
+function setLang(l) {
+  if (l === lang || !STR[l]) return;
+  lang = l; ls.set("repe.lang", l);
+  staticText();
+  if (ev && $("#evBody")) { renderEvent(); renderHost(); } else openHome();
+}
+
 document.addEventListener("submit", async (e) => {
   if (e.target.id === "editEv") {
     e.preventDefault();
@@ -415,7 +589,7 @@ document.addEventListener("submit", async (e) => {
     try {
       ev = await api("events/" + ev.id, { method: "PUT", body: Object.fromEntries(new FormData(e.target)), pin: true });
       document.title = ev.title + " · Repe"; renderEvent(); renderHost();
-      const m2 = document.querySelector('[data-msg="details"]'); m2.className = "ok"; m2.textContent = "Saved";
+      const m2 = document.querySelector('[data-msg="details"]'); m2.className = "ok"; m2.textContent = t("saved");
     } catch (x) { msg.className = "err"; msg.textContent = x.message; }
     return;
   }
@@ -430,13 +604,13 @@ document.addEventListener("submit", async (e) => {
 async function saveItems(key, btn) {
   const items = readEditor(key).filter((i) => i.name.trim());
   const msg = document.querySelector(`[data-msg="${key}"]`);
-  if (!items.length) { msg.textContent = "Add at least one item."; msg.className = "err"; return; }
+  if (!items.length) { msg.textContent = t("atLeastOne"); msg.className = "err"; return; }
   if (key === "event") {
     const keep = new Set(items.map((i) => i.id));
     const lost = ev.items.filter((i) => !keep.has(i.id) && taken(i.id) > 0);
     if (lost.length && armed !== "items-event") {
-      armed = "items-event"; btn.textContent = "Tap again to save";
-      msg.className = "err"; msg.textContent = `${lost.map((i) => i.name).join(", ")} already ${lost.length === 1 ? "has" : "have"} picks. Saving removes ${lost.length === 1 ? "it" : "them"} from those guests' lists.`;
+      armed = "items-event"; btn.textContent = t("tapSave");
+      msg.className = "err"; msg.textContent = t("lost", lost.map((i) => w(i.name)).join(", "), lost.length);
       return;
     }
   }
@@ -444,7 +618,7 @@ async function saveItems(key, btn) {
   try {
     if (key === "event") { ev = await api("events/" + ev.id, { method: "PUT", body: { items }, pin: true }); armed = null; renderEvent(); renderHost(); }
     else { cfg = await api("settings", { method: "PUT", body: { items, minPicks: +$("#minPicks").value }, pin: true }); armed = null; openHome(); }
-    const m2 = document.querySelector(`[data-msg="${key}"]`); if (m2) { m2.className = "ok"; m2.textContent = "Saved"; }
+    const m2 = document.querySelector(`[data-msg="${key}"]`); if (m2) { m2.className = "ok"; m2.textContent = t("saved"); }
   } catch (x) { msg.className = "err"; msg.textContent = x.message; btn.disabled = false; }
 }
 
@@ -454,24 +628,25 @@ async function checkHost() {
   try { await api("host", { method: "POST", pin: true }); isHost = true; } catch { isHost = false; }
 }
 $("#hostBtn").addEventListener("click", () => {
-  if (isHost) { pin = ""; ls.set("repe.pin", ""); isHost = false; $("#hostBtn").textContent = "Host"; route(); return; }
+  if (isHost) { pin = ""; ls.set("repe.pin", ""); isHost = false; staticText(); route(); return; }
   if ($("#pinRow")) return;
-  $("#foot").insertAdjacentHTML("beforeend", `<div class="act" id="pinRow" style="margin-top:8px"><input id="pinIn" type="password" inputmode="numeric" placeholder="Host PIN" style="max-width:180px" autocomplete="off" aria-label="Host PIN"><button class="btn ghost" id="pinOk" type="button">Sign in</button><span class="err" id="pinErr" hidden></span></div>`);
+  $("#foot").insertAdjacentHTML("beforeend", `<div class="act" id="pinRow" style="margin-top:8px"><input id="pinIn" type="password" inputmode="numeric" placeholder="${t("pinPh")}" style="max-width:180px" autocomplete="off" aria-label="${t("pinPh")}"><button class="btn ghost" id="pinOk" type="button">${t("signIn")}</button><span class="err" id="pinErr" hidden></span></div>`);
   $("#pinIn").focus();
   const go = async () => {
     pin = $("#pinIn").value.trim(); await checkHost();
-    if (isHost) { ls.set("repe.pin", pin); $("#pinRow").remove(); $("#hostBtn").textContent = "Host: sign out"; route(); }
-    else { $("#pinErr").textContent = "That PIN didn't work."; $("#pinErr").hidden = false; }
+    if (isHost) { ls.set("repe.pin", pin); $("#pinRow").remove(); staticText(); route(); }
+    else { $("#pinErr").textContent = t("pinBad"); $("#pinErr").hidden = false; }
   };
   $("#pinOk").addEventListener("click", go);
   $("#pinIn").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
 });
 
 async function start() {
+  staticText();
+  $("#view").innerHTML = `<p class="msg">${t("loading")}</p>`;
   try { cfg = await api("settings"); } catch { try { cfg = await (await fetch("repe.json", { cache: "no-store" })).json(); } catch { cfg = { minPicks: 2, items: [] }; } }
-  if (cfg.tagline) $("#tag").textContent = cfg.tagline;
   await checkHost();
-  if (isHost) $("#hostBtn").textContent = "Host: sign out";
+  staticText();
   route();
   document.addEventListener("visibilitychange", () => { if (!document.hidden && ev) refresh(); });
 }
