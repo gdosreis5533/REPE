@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Repe</title>
+<meta name="description" content="Repe: pick what you're bringing so nobody brings the same thing.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, among friends: fun but tidy
+   IDEA a Cabo Verde escudo note: pastel peach-to-blue paper, fine wavy guilloche lines, plum, green and brick-red ink
+   PICTURE the logo (three fanned notes) on a guilloche header band
+   COLOUR paper #fbf6ec, ink green #173d30, plum #6e3f82 for actions, green #2f7d5b for done, peach #f0a877, sky #a9cfe3, brick #b5452f for errors
+   TYPE Poiret One (logo, from the escudo note lettering) + Josefin Sans + Inter
+   LAYOUT phone: header, gathering info, item cards, sticky "my picks" bar; laptop: two columns of items */
+:root{color-scheme:light;--bg:#fbf6ec;--card:#fff;--ink:#173d30;--soft:#5d6b63;--line:#e6dfd0;--plum:#6e3f82;--green:#2f7d5b;--peach:#f0a877;--sky:#a9cfe3;--brick:#b5452f;--tint:#f3ece0;--done:#e8f2ec}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a16;--card:#17241f;--ink:#f1ece0;--soft:#a5b2aa;--line:#2a3a33;--plum:#b48ac6;--green:#6cc29a;--brick:#e8806b;--tint:#1d2c26;--done:#18342a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{position:relative;overflow:hidden;background:linear-gradient(105deg,#f7d2b4 0%,#f3e3cf 45%,#c9e1ec 100%);color:#173d30;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;border-bottom:3px solid #6e3f82}
+header.band svg.guil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bar-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;width:clamp(170px,34vw,240px);height:auto}
+.tag{margin:0;font-size:15px;max-width:22em;text-align:right;color:#2c4a3e}
+h1{font:800 clamp(32px,6.5vw,48px)/1.05 "Josefin Sans",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+h2{font:800 24px/1.15 "Josefin Sans",system-ui,sans-serif;margin:0}
+.muted{color:var(--soft)}
+main{padding-block:24px 140px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--plum);min-height:44px}
+.evhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:4px 0 8px}
+.date{width:76px;border-radius:12px;background:var(--plum);color:#fff;text-align:center;padding:8px 0 6px;font:800 30px/1 "Josefin Sans",sans-serif}
+.date small{display:block;font:600 13px/1.3 Inter,sans-serif;opacity:.9}
+.meta{margin:4px 0 0;font-weight:500}
+.note{margin:12px 0 0;max-width:40em}
+.rule{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:15px}
+.rule b{color:var(--plum)}
+.prog{display:flex;align-items:center;gap:14px;margin:18px 0 4px;flex-wrap:wrap}
+.prog .big{font:800 24px/1 "Josefin Sans",sans-serif}
+.meter{flex:1 1 180px;height:10px;border-radius:99px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#7bb89a)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.mine{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--done);border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+.mine h3{margin:0 0 4px;font:800 18px/1.2 "Josefin Sans",sans-serif}
+.mine p{margin:0 0 10px}
+.cat{margin-top:28px}
+.cat h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.cat h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.item.full{background:var(--done)}
+.item.picked{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h3{margin:0;font:700 19px/1.2 "Josefin Sans",sans-serif}
+.unit{color:var(--soft);font-size:14px}
+.count{font:800 22px/1 "Josefin Sans",sans-serif;white-space:nowrap}
+.count small{font:500 13px Inter,sans-serif;color:var(--soft)}
+.ibar{height:6px;border-radius:99px;background:var(--tint);overflow:hidden}
+.ibar i{display:block;height:100%;background:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--tint);font-size:14px}
+.chip.me{background:color-mix(in srgb,var(--plum) 16%,var(--card))}
+.chip .q{color:var(--soft)}
+.chip button{border:0;background:none;color:var(--soft);font-size:18px;line-height:1;width:24px;height:24px;border-radius:50%;cursor:pointer;padding:0;margin-right:-6px}
+.chip button:hover{color:var(--brick);background:var(--line)}
+.btn{appearance:none;border:0;border-radius:11px;min-height:44px;padding:0 16px;font:600 16px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.go{background:var(--plum);color:#fff}
+.btn.add{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:transparent;color:var(--brick);border:1px solid color-mix(in srgb,var(--brick) 50%,transparent)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--plum) 40%,transparent);outline-offset:1px}
+.act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--plum);border-radius:11px;overflow:hidden}
+.step button{appearance:none;border:0;background:transparent;color:var(--plum);width:44px;height:41px;font:700 22px/1 Inter,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35}
+.step span{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.donetxt{font-weight:600;font-size:14px;color:var(--green)}
+.err{color:var(--brick);font-size:14px;margin:0}
+.basket{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(23,61,48,.08);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding-top:12px}
+.basket .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:10px;align-items:center}
+.basket .sum b{font:800 18px/1.2 "Josefin Sans",sans-serif;display:block}
+.basket .sum span{font-size:14px;color:var(--soft);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.basket .err{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--soft) 50%,transparent);border-radius:11px;min-height:44px;padding:0 12px;width:100%}
+textarea{padding:10px 12px;min-height:70px;resize:vertical}
+.list{display:grid;gap:12px;margin-top:14px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c,var(--plum));border-radius:14px;padding:14px 16px;text-decoration:none}
+.ev:hover{border-color:var(--c,var(--plum))}
+.ev .date{background:var(--c,var(--plum))}
+.ev h3{margin:0;font:800 21px/1.15 "Josefin Sans",sans-serif}
+.ev p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.ev .n{font-weight:600;white-space:nowrap;font-size:14px;color:var(--soft)}
+.ev.past{opacity:.6}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;color:var(--soft);margin-top:14px}
+.hostbox{margin-top:32px;padding:16px;border-radius:14px;background:var(--tint)}
+.hostbox h2{font-size:20px;margin-bottom:10px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.form .wide{grid-column:1/-1}
+.form label{font-size:14px;font-weight:600;display:grid;gap:4px}
+details{margin-top:26px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{padding-block:0 30px;color:var(--soft);font-size:14px}
+footer button.link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+.msg{padding:40px 0;color:var(--soft)}
+.hostbox h3{font:800 18px/1.2 "Josefin Sans",sans-serif;margin:22px 0 8px}
+.hostbox h3:first-of-type{margin-top:4px}
+.ied{display:grid;gap:8px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) 84px 44px;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.irow input{min-height:40px;border-radius:9px;padding:0 10px}
+.irow .x{border:0;background:none;color:var(--brick);font-size:22px;width:44px;height:40px;cursor:pointer;border-radius:9px}
+.irow .x:hover{background:var(--tint)}
+.ql{display:none;font-size:14px;font-weight:600;color:var(--soft);padding-left:4px}
+.ihead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) 84px 44px;gap:6px;padding:0 7px;font-size:13px;font-weight:600;color:var(--soft)}
+.ok{color:var(--green);font-size:14px;font-weight:600}
+.smallnum{max-width:90px}
+@media(max-width:620px){.ihead{display:none}.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"n n x" "c u u" "ql q q"}.ql{display:block;grid-area:ql}.irow .n{grid-area:n}.irow .c{grid-area:c}.irow .u{grid-area:u}.irow .q{grid-area:q}.irow .x{grid-area:x}}
+@media(max-width:620px){.basket .wrap{grid-template-columns:minmax(0,1fr) auto}.basket .sum{grid-column:1/-1}.tag{display:none}.ev{grid-template-columns:auto minmax(0,1fr)}.ev .n{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band">
+  <svg class="guil" id="guil" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div class="wrap bar-top">
+    <a href="#" aria-label="Repe home"><svg class="logo" viewBox="0 0 290 100" role="img" aria-label="Repe"><g><g transform="translate(44 54) rotate(-18)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#6e3f82"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g><g transform="translate(48 52) rotate(-5)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#f0a877"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g><g transform="translate(52 50) rotate(9)"><rect x="-36" y="-21" width="72" height="42" rx="7" fill="#2f7d5b"/><rect x="-31" y="-16" width="62" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><g transform="translate(14 0)"><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(0)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(45)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(90)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(135)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(180)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(225)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(270)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><ellipse cx="0" cy="-5.5" rx="2.4" ry="5" transform="rotate(315)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/><circle r="2.2" fill="#fff" fill-opacity=".85"/></g><path d="M-24 -6 q6 -5 12 0 t12 0 M-24 0 q6 -5 12 0 t12 0 M-24 6 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></g></g><text x="104" y="68" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Poiret One', 'Josefin Sans', system-ui, sans-serif" font-size="62" stroke-width="1.6" stroke-linejoin="round"><tspan fill="#3f2a6b" stroke="#3f2a6b">R</tspan><tspan fill="#b3302b" stroke="#b3302b">EP</tspan><tspan fill="#3f2a6b" stroke="#3f2a6b">E</tspan></text></svg></a>
+    <p class="tag" id="tag">Everyone brings something. Nobody brings the same thing.</p>
+  </div>
+</header>
+
+<main class="wrap" id="view"><p class="msg">Loading…</p></main>
+
+<div class="basket" id="basket" hidden>
+  <div class="wrap">
+    <div class="sum"><b id="bTitle">Pick at least 2 items</b><span id="bList">Tap "Add" on the things you'll bring.</span></div>
+    <input id="bName" placeholder="Your name" maxlength="40" autocomplete="name" aria-label="Your name">
+    <button class="btn go" id="bGo" type="button" disabled>Confirm</button>
+    <p class="err" id="bErr" hidden></p>
+  </div>
+</div>
+
+<footer class="wrap" id="foot"><span id="footMsg"></span> <button type="button" class="link" id="hostBtn">Host</button></footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let cfg = null, pin = ls.get("repe.pin", ""), isHost = false;
+let tokens = ls.get("repe.tokens", {});
+let myName = ls.get("repe.name", "");
+let ev = null, signups = [], basket = {}, timer = null, armed = null, busy = false;
+const MIN = () => (cfg && cfg.minPicks) || 2;
+
+const api = async (path, opts = {}) => {
+  const headers = { ...(opts.headers || {}) };
+  if (opts.body) headers["content-type"] = "application/json";
+  if (opts.pin && pin) headers["x-pin"] = pin;
+  const r = await fetch("/api/" + path, { method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: "no-store" });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+  return d;
+};
+const COLORS = ["var(--plum)", "var(--green)", "#c46a3c", "#3d7fa3"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const parseDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const todayStr = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+const dateBlock = (s) => { const d = parseDate(s); return `<div class="date">${d.getDate()}<small>${DAYS[d.getDay()]} ${MONTHS[d.getMonth()]}</small></div>`; };
+
+// guilloche lines in the header, like the fine print on a banknote
+function guil() {
+  const s = $("#guil"), W = s.clientWidth || 800, H = s.clientHeight || 120;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let p = "";
+  for (let k = 0; k < 9; k++) {
+    let d = "";
+    for (let x = 0; x <= W + 8; x += 8) {
+      const y = H * (0.12 + k * 0.1) + Math.sin(x / 38 + k * 0.7) * 10 + Math.sin(x / 13 + k) * 3;
+      d += (x ? "L" : "M") + x + " " + y.toFixed(1);
+    }
+    p += `<path d="${d}" fill="none" stroke="${k % 2 ? "#6e3f82" : "#2f7d5b"}" stroke-opacity=".14" stroke-width="1"/>`;
+  }
+  s.innerHTML = p;
+}
+const guilRO = new ResizeObserver(guil); guilRO.observe($("#guil"));
+
+function route() {
+  clearInterval(timer); armed = null;
+  const m = location.hash.match(/^#e-([\w-]+)$/);
+  if (m) openEvent(m[1]); else openHome();
+}
+addEventListener("hashchange", route);
+
+/* ---------- home: list of gatherings ---------- */
+async function openHome() {
+  ev = null; $("#basket").hidden = true; document.title = "Repe";
+  const v = $("#view");
+  let list;
+  try { list = await api("events"); } catch (e) { v.innerHTML = `<p class="msg">Can't load the gatherings right now. Refresh to try again.</p>`; return; }
+  if (location.hash.startsWith("#e-")) return;
+  const today = todayStr();
+  const up = list.filter((e) => e.date >= today), past = list.filter((e) => e.date < today).reverse();
+  const card = (e, i, cls = "") => `<a class="ev ${cls}" href="#e-${esc(e.id)}" style="--c:${COLORS[i % COLORS.length]}">${dateBlock(e.date)}<div><h3>${esc(e.title)}</h3><p>${esc([e.time, e.place].filter(Boolean).join(" · "))}</p></div><span class="n">${Number(e.people) || 0} in</span></a>`;
+  v.innerHTML = `<h1>What's coming up</h1>
+    ${up.length ? `<div class="list">${up.map((e, i) => card(e, i)).join("")}</div>` : `<div class="empty">No gatherings planned yet. When one is set, it shows up here.</div>`}
+    ${past.length ? `<details><summary>Earlier gatherings (${past.length})</summary><div class="list">${past.map((e, i) => card(e, i, "past")).join("")}</div></details>` : ""}
+    ${isHost ? hostForm() + defaultsPanel() : ""}`;
+}
+function defaultsPanel() {
+  return `<section class="hostbox"><h2>Default list for new gatherings</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:15px">New gatherings start with this list. You can still change each gathering's list on its own page.</p>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:12px">Each guest must pick at least <input id="minPicks" class="smallnum" type="number" min="1" max="10" value="${MIN()}"> items</label>
+    ${itemEditor(cfg.items || [], "defaults")}
+  </section>`;
+}
+function itemEditor(items, key) {
+  const row = (i) => `<div class="irow" data-id="${esc(i.id || "")}"><input class="c" placeholder="Category" value="${esc(i.category || "")}" aria-label="Category" list="cats"><input class="n" placeholder="Item" value="${esc(i.name || "")}" aria-label="Item"><input class="u" placeholder="Unit, e.g. crate of 24" value="${esc(i.unit || "")}" aria-label="Unit"><span class="ql">How many</span><input class="q" type="number" min="1" max="999" value="${Number(i.qty) || 1}" aria-label="How many needed"><button type="button" class="x" data-delrow="1" aria-label="Remove item">×</button></div>`;
+  const cats = [...new Set(items.map((i) => i.category).filter(Boolean))];
+  return `<datalist id="cats">${cats.map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
+    <div class="ihead"><span>Category</span><span>Item</span><span>Unit</span><span>How many</span><span></span></div>
+    <div class="ied" data-ed="${key}">${items.map(row).join("")}</div>
+    <div class="act" style="margin-top:10px"><button class="btn ghost" type="button" data-addrow="${key}">+ Add item</button><button class="btn go" type="button" data-saveitems="${key}">${armed === "items-" + key ? "Tap again to save" : "Save list"}</button><span class="ok" data-msg="${key}"></span></div>
+    <template data-rowtpl="${key}">${row({ category: cats[cats.length - 1] || "", qty: 1 })}</template>`;
+}
+function readEditor(key) {
+  return [...document.querySelectorAll(`[data-ed="${key}"] .irow`)].map((r) => ({ id: r.dataset.id, category: $(".c", r).value, name: $(".n", r).value, unit: $(".u", r).value, qty: +$(".q", r).value }));
+}
+function hostForm() {
+  return `<section class="hostbox"><h2>Add a gathering</h2>
+    <form class="form" id="newEv">
+      <label class="wide">Name<input name="title" maxlength="60" placeholder="Sunday grill at my place" required></label>
+      <label>Date<input name="date" type="date" required value="${todayStr()}"></label>
+      <label>Time<input name="time" type="time" value="19:00"></label>
+      <label class="wide">Place<input name="place" maxlength="80" placeholder="Mindelo, Laginha"></label>
+      <label class="wide">Note for guests (optional)<textarea name="note" maxlength="240" placeholder="Bring your speakers!"></textarea></label>
+      <div class="wide act"><button class="btn go" type="submit">Add gathering</button><span class="err" id="newErr" hidden></span></div>
+    </form></section>`;
+}
+
+/* ---------- one gathering ---------- */
+async function openEvent(id) {
+  const v = $("#view");
+  if (!ev || ev.id !== id) { ev = null; basket = {}; v.innerHTML = `<p class="msg">Loading…</p>`; }
+  try {
+    const [e, s] = await Promise.all([api("events/" + id), api(`events/${id}/signups`)]);
+    ev = e; signups = s;
+  } catch (e) {
+    v.innerHTML = `<a class="back" href="#">← All gatherings</a><p class="msg">${esc(e.message)}</p>`;
+    return;
+  }
+  document.title = ev.title + " · Repe";
+  v.innerHTML = `<div id="evBody"></div><div id="evHost"></div>`;
+  renderEvent(); renderHost(); scrollTo(0, 0);
+  timer = setInterval(refresh, 8000);
+}
+async function refresh() {
+  if (!ev || document.hidden || busy) return;
+  try { signups = await api(`events/${ev.id}/signups`); $("#footMsg").textContent = ""; renderEvent(); }
+  catch { $("#footMsg").textContent = "Can't reach the list right now. Trying again…"; }
+}
+const taken = (id) => signups.reduce((s, x) => s + x.items.filter((p) => p.item === id).reduce((a, p) => a + p.qty, 0), 0);
+
+function renderEvent() {
+  const v = $("#evBody"), isPast = ev.date < todayStr();
+  if (!v) return;
+  const total = ev.items.reduce((s, i) => s + i.qty, 0);
+  const got = ev.items.reduce((s, i) => s + Math.min(i.qty, taken(i.id)), 0);
+  const pct = total ? Math.round((got / total) * 100) : 0;
+  const byId = Object.fromEntries(ev.items.map((i) => [i.id, i]));
+  const mine = signups.filter((s) => tokens[s.id]);
+  const cats = [...new Set(ev.items.map((i) => i.category))];
+  const y = scrollY;
+  v.innerHTML = `<a class="back" href="#">← All gatherings</a>
+    ${isPast ? `<p class="rule" style="margin:0 0 12px">This gathering is over.</p>` : ""}
+    <div class="evhead">${dateBlock(ev.date)}<div><h1>${esc(ev.title)}</h1><p class="meta">${esc([ev.time, ev.place].filter(Boolean).join(" · "))}</p></div></div>
+    ${ev.note ? `<p class="note">${esc(ev.note)}</p>` : ""}
+    <p class="rule">Everyone picks <b>at least ${MIN()} different things</b> to bring. Tap "Add" on your items, then confirm with your name at the bottom.</p>
+    <div class="prog"><span class="big">${pct}%</span><div class="meter"><i style="width:${pct}%"></i></div><span class="muted">${got} of ${total} covered · ${signups.length} ${signups.length === 1 ? "person" : "people"} in</span></div>
+    ${signups.length ? `<div class="who">${signups.map((s) => `<span class="chip${tokens[s.id] ? " me" : ""}">${esc(s.name)}${isHost ? `<button type="button" data-rmsign="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">×</button>` : ""}</span>`).join("")}</div>` : ""}
+    ${mine.map((s) => `<div class="mine"><h3>${esc(s.name)}, you're bringing</h3><p>${s.items.map((p) => byId[p.item] ? `${p.qty} × ${esc(byId[p.item].name)} <span class="unit">(${esc(byId[p.item].unit)})</span>` : "").filter(Boolean).join(", ")}</p>${isPast ? "" : `<div class="act"><button class="btn ghost" type="button" data-change="${esc(s.id)}">Change my picks</button><button class="btn warn" type="button" data-rmsign="${esc(s.id)}">${armed === s.id ? "Tap again to confirm" : "I can't come"}</button></div>`}</div>`).join("")}
+    ${cats.map((cat) => { const items = ev.items.filter((i) => i.category === cat); const open = items.filter((i) => taken(i.id) < i.qty).length;
+      return `<section class="cat"><h2>${esc(cat)} <small>${open ? open + " still open" : "All covered"}</small></h2><div class="grid">${items.map((i) => itemCard(i, isPast)).join("")}</div></section>`; }).join("")}
+`;
+  scrollTo(0, y);
+  $("#basket").hidden = isPast;
+  renderBasket();
+}
+
+function renderHost() {
+  const h = $("#evHost"); if (!h) return;
+  if (!isHost) { h.innerHTML = ""; return; }
+  h.innerHTML = `<section class="hostbox"><h2>Host tools</h2>
+    <p class="muted" style="margin:0 0 6px;font-size:15px">Tap × next to a guest's name above to remove their picks. To invite people, share this page's link.</p>
+    <h3>Details</h3>
+    <form class="form" id="editEv">
+      <label class="wide">Name<input name="title" maxlength="60" required value="${esc(ev.title)}"></label>
+      <label>Date<input name="date" type="date" required value="${esc(ev.date)}"></label>
+      <label>Time<input name="time" type="time" value="${esc(ev.time)}"></label>
+      <label class="wide">Place<input name="place" maxlength="80" value="${esc(ev.place)}"></label>
+      <label class="wide">Note for guests<textarea name="note" maxlength="240">${esc(ev.note)}</textarea></label>
+      <div class="wide act"><button class="btn go" type="submit">Save details</button><span class="ok" data-msg="details"></span></div>
+    </form>
+    <h3>Items for this gathering</h3>
+    ${itemEditor(ev.items, "event")}
+    <h3>Remove</h3>
+    <button class="btn warn" type="button" data-rmevent="1">${armed === "event" ? "Tap again to remove for good" : "Remove this gathering"}</button>
+  </section>`;
+}
+
+function itemCard(i, isPast) {
+  const t = taken(i.id), left = Math.max(0, i.qty - t), mineQ = basket[i.id] || 0, full = left === 0;
+  const chips = signups.flatMap((s) => s.items.filter((p) => p.item === i.id).map((p) => `<span class="chip${tokens[s.id] ? " me" : ""}">${esc(s.name)}${p.qty > 1 ? ` <span class="q">×${p.qty}</span>` : ""}</span>`)).join("");
+  let act = "";
+  if (isPast) act = "";
+  else if (mineQ) act = `<div class="act"><div class="step"><button type="button" data-dec="${esc(i.id)}" aria-label="One less">−</button><span>${mineQ}</span><button type="button" data-inc="${esc(i.id)}" aria-label="One more" ${mineQ >= left ? "disabled" : ""}>+</button></div><span class="unit">of ${left} still needed</span></div>`;
+  else if (full) act = `<span class="donetxt">Covered, thank you!</span>`;
+  else act = `<button class="btn add" type="button" data-add="${esc(i.id)}">+ Add</button>`;
+  return `<article class="item${full && !mineQ ? " full" : ""}${mineQ ? " picked" : ""}">
+    <div class="top"><div><h3>${esc(i.name)}</h3><span class="unit">${esc(i.unit)}</span></div><div class="count">${Math.min(t, i.qty)}<small> / ${i.qty}</small></div></div>
+    <div class="ibar"><i style="width:${Math.min(100, (t / i.qty) * 100)}%"></i></div>
+    ${chips ? `<div class="chips">${chips}</div>` : ""}
+    ${act}
+  </article>`;
+}
+
+function renderBasket() {
+  if (!ev) return;
+  const byId = Object.fromEntries(ev.items.map((i) => [i.id, i]));
+  const keys = Object.keys(basket).filter((k) => basket[k] > 0 && byId[k]);
+  const n = keys.length, need = Math.max(0, MIN() - n);
+  $("#bTitle").textContent = n === 0 ? `Pick at least ${MIN()} items` : need ? `${n} picked · pick ${need} more` : `${n} items picked`;
+  $("#bList").textContent = n ? keys.map((k) => `${basket[k]} × ${byId[k].name}`).join(", ") : `Tap "Add" on the things you'll bring.`;
+  if (!$("#bName").value && myName) $("#bName").value = myName;
+  $("#bGo").disabled = need > 0 || busy;
+  $("#bGo").textContent = busy ? "Saving…" : "Confirm";
+}
+
+async function confirmPicks() {
+  const name = $("#bName").value.trim(), err = $("#bErr");
+  err.hidden = true;
+  const picks = Object.entries(basket).filter(([, q]) => q > 0).map(([item, qty]) => ({ item, qty }));
+  if (picks.length < MIN() || busy) return;
+  if (!name) { err.textContent = "Add your name so people know who's bringing what."; err.hidden = false; $("#bName").focus(); return; }
+  myName = name; ls.set("repe.name", name);
+  busy = true; renderBasket();
+  try {
+    const d = await api(`events/${ev.id}/signups`, { method: "POST", body: { name, picks } });
+    tokens[d.signup.id] = d.token; ls.set("repe.tokens", tokens);
+    signups.push(d.signup); basket = {};
+    busy = false; renderEvent(); scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    busy = false; err.textContent = e.message; err.hidden = false;
+    try { signups = await api(`events/${ev.id}/signups`); } catch {}
+    renderEvent();
+  }
+}
+$("#bGo").addEventListener("click", confirmPicks);
+$("#bName").addEventListener("keydown", (e) => { if (e.key === "Enter") confirmPicks(); });
+
+async function removeSignup(id) {
+  if (armed !== id && tokens[id]) { armed = id; renderEvent(); return; }
+  try {
+    await api(`events/${ev.id}/signups/${encodeURIComponent(id)}`, { method: "DELETE", headers: tokens[id] ? { "x-token": tokens[id] } : {}, pin: !tokens[id] });
+    delete tokens[id]; ls.set("repe.tokens", tokens);
+    signups = signups.filter((s) => s.id !== id);
+  } catch (e) { $("#footMsg").textContent = e.message; }
+  armed = null; renderEvent();
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.addrow) {
+    const tpl = document.querySelector(`[data-rowtpl="${d.addrow}"]`), box = document.querySelector(`[data-ed="${d.addrow}"]`);
+    box.insertAdjacentHTML("beforeend", tpl.innerHTML); $(".n", box.lastElementChild).focus(); return;
+  }
+  if (d.delrow) { t.closest(".irow").remove(); return; }
+  if (d.saveitems) { saveItems(d.saveitems, t); return; }
+  if (!ev) return;
+  if (d.add) { basket[d.add] = 1; $("#bErr").hidden = true; renderEvent(); }
+  else if (d.inc) { basket[d.inc]++; renderEvent(); }
+  else if (d.dec) { basket[d.dec]--; if (basket[d.dec] <= 0) delete basket[d.dec]; renderEvent(); }
+  else if (d.rmsign) removeSignup(d.rmsign);
+  else if (d.change) {
+    const s = signups.find((x) => x.id === d.change);
+    if (!s) return;
+    try {
+      await api(`events/${ev.id}/signups/${encodeURIComponent(s.id)}`, { method: "DELETE", headers: { "x-token": tokens[s.id] } });
+      delete tokens[s.id]; ls.set("repe.tokens", tokens);
+      signups = signups.filter((x) => x.id !== s.id);
+      basket = Object.fromEntries(s.items.map((p) => [p.item, p.qty]));
+      $("#bName").value = s.name; renderEvent();
+      const c = document.querySelector(".cat"); if (c) c.scrollIntoView({ behavior: "smooth" });
+    } catch (err) { $("#footMsg").textContent = err.message; }
+  }
+  else if (d.rmevent) {
+    if (armed !== "event") { armed = "event"; renderHost(); return; }
+    try { await api("events/" + ev.id, { method: "DELETE", pin: true }); location.hash = ""; }
+    catch (err) { $("#footMsg").textContent = err.message; }
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  if (e.target.id === "editEv") {
+    e.preventDefault();
+    const msg = document.querySelector('[data-msg="details"]');
+    try {
+      ev = await api("events/" + ev.id, { method: "PUT", body: Object.fromEntries(new FormData(e.target)), pin: true });
+      document.title = ev.title + " · Repe"; renderEvent(); renderHost();
+      const m2 = document.querySelector('[data-msg="details"]'); m2.className = "ok"; m2.textContent = "Saved";
+    } catch (x) { msg.className = "err"; msg.textContent = x.message; }
+    return;
+  }
+  if (e.target.id !== "newEv") return;
+  e.preventDefault();
+  const err = $("#newErr");
+  const body = Object.fromEntries(new FormData(e.target));
+  try { const made = await api("events", { method: "POST", body, pin: true }); location.hash = "#e-" + made.id; }
+  catch (x) { err.textContent = x.message; err.hidden = false; }
+});
+
+async function saveItems(key, btn) {
+  const items = readEditor(key).filter((i) => i.name.trim());
+  const msg = document.querySelector(`[data-msg="${key}"]`);
+  if (!items.length) { msg.textContent = "Add at least one item."; msg.className = "err"; return; }
+  if (key === "event") {
+    const keep = new Set(items.map((i) => i.id));
+    const lost = ev.items.filter((i) => !keep.has(i.id) && taken(i.id) > 0);
+    if (lost.length && armed !== "items-event") {
+      armed = "items-event"; btn.textContent = "Tap again to save";
+      msg.className = "err"; msg.textContent = `${lost.map((i) => i.name).join(", ")} already ${lost.length === 1 ? "has" : "have"} picks. Saving removes ${lost.length === 1 ? "it" : "them"} from those guests' lists.`;
+      return;
+    }
+  }
+  btn.disabled = true;
+  try {
+    if (key === "event") { ev = await api("events/" + ev.id, { method: "PUT", body: { items }, pin: true }); armed = null; renderEvent(); renderHost(); }
+    else { cfg = await api("settings", { method: "PUT", body: { items, minPicks: +$("#minPicks").value }, pin: true }); armed = null; openHome(); }
+    const m2 = document.querySelector(`[data-msg="${key}"]`); if (m2) { m2.className = "ok"; m2.textContent = "Saved"; }
+  } catch (x) { msg.className = "err"; msg.textContent = x.message; btn.disabled = false; }
+}
+
+/* ---------- host sign-in ---------- */
+async function checkHost() {
+  if (!pin) { isHost = false; return; }
+  try { await api("host", { method: "POST", pin: true }); isHost = true; } catch { isHost = false; }
+}
+$("#hostBtn").addEventListener("click", () => {
+  if (isHost) { pin = ""; ls.set("repe.pin", ""); isHost = false; $("#hostBtn").textContent = "Host"; route(); return; }
+  if ($("#pinRow")) return;
+  $("#foot").insertAdjacentHTML("beforeend", `<div class="act" id="pinRow" style="margin-top:8px"><input id="pinIn" type="password" inputmode="numeric" placeholder="Host PIN" style="max-width:180px" autocomplete="off" aria-label="Host PIN"><button class="btn ghost" id="pinOk" type="button">Sign in</button><span class="err" id="pinErr" hidden></span></div>`);
+  $("#pinIn").focus();
+  const go = async () => {
+    pin = $("#pinIn").value.trim(); await checkHost();
+    if (isHost) { ls.set("repe.pin", pin); $("#pinRow").remove(); $("#hostBtn").textContent = "Host: sign out"; route(); }
+    else { $("#pinErr").textContent = "That PIN didn't work."; $("#pinErr").hidden = false; }
+  };
+  $("#pinOk").addEventListener("click", go);
+  $("#pinIn").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+});
+
+async function start() {
+  try { cfg = await api("settings"); } catch { try { cfg = await (await fetch("repe.json", { cache: "no-store" })).json(); } catch { cfg = { minPicks: 2, items: [] }; } }
+  if (cfg.tagline) $("#tag").textContent = cfg.tagline;
+  await checkHost();
+  if (isHost) $("#hostBtn").textContent = "Host: sign out";
+  route();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ev) refresh(); });
+}
+start();
+}
+</script>
+</body>
+</html>

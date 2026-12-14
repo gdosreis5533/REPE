@@ -1,0 +1,26 @@
+{
+  "name": "Repe",
+  "tagline": "Everyone brings something. Nobody brings the same thing.",
+  "minPicks": 2,
+  "items": [
+    { "id": "beer", "category": "Drinks", "name": "Beer", "unit": "crate of 24", "qty": 5 },
+    { "id": "soda", "category": "Drinks", "name": "Soft drinks", "unit": "2 L bottle", "qty": 8 },
+    { "id": "water", "category": "Drinks", "name": "Water", "unit": "6-pack of 1.5 L", "qty": 4 },
+    { "id": "juice", "category": "Drinks", "name": "Juice", "unit": "1 L carton", "qty": 4 },
+    { "id": "wine", "category": "Drinks", "name": "Wine", "unit": "bottle", "qty": 6 },
+    { "id": "grogue", "category": "Drinks", "name": "Grogue", "unit": "bottle", "qty": 2 },
+    { "id": "ice", "category": "Drinks", "name": "Ice", "unit": "bag", "qty": 6 },
+    { "id": "chicken", "category": "Food", "name": "Chicken for the grill", "unit": "kg", "qty": 5 },
+    { "id": "sausage", "category": "Food", "name": "Linguiça / sausages", "unit": "kg", "qty": 2 },
+    { "id": "pasteis", "category": "Food", "name": "Pastéis", "unit": "tray", "qty": 3 },
+    { "id": "bread", "category": "Food", "name": "Bread", "unit": "bag", "qty": 3 },
+    { "id": "salad", "category": "Food", "name": "Salad", "unit": "big bowl", "qty": 2 },
+    { "id": "snacks", "category": "Food", "name": "Chips and snacks", "unit": "big bag", "qty": 6 },
+    { "id": "fruit", "category": "Food", "name": "Fruit platter", "unit": "platter", "qty": 2 },
+    { "id": "dessert", "category": "Food", "name": "Dessert or pudim", "unit": "tray", "qty": 2 },
+    { "id": "cups", "category": "Supplies", "name": "Cups", "unit": "pack of 50", "qty": 3 },
+    { "id": "plates", "category": "Supplies", "name": "Plates and napkins", "unit": "set", "qty": 2 },
+    { "id": "charcoal", "category": "Supplies", "name": "Charcoal", "unit": "bag", "qty": 2 },
+    { "id": "trash", "category": "Supplies", "name": "Trash bags", "unit": "roll", "qty": 1 }
+  ]
+}
